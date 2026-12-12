@@ -1,0 +1,469 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cardc}{\mathfrak c}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\AS}{\wp}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\GK}{G_K}
+\newcommand{\Cx}{\mathcal C}
+\hypersetup{pdftitle={Borel fields with no Borel algebraically closed extension},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Borel fields with no Borel\\ algebraically closed extension\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+12 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+In every characteristic there is a perfect standard Borel field $F$ with no Borel embedding into an algebraically closed Borel field. This answers a question of Montalbán and Nies. The obstruction persists for Borel quotient presentations with constants naming $F$. In fact every such extension $K$ has maximal abelian absolute Galois quotient $\widehat{\Z}^{\,2^{\aleph_0}}$. For every prime, continuum many independent cyclic extensions of that degree already come from $F$ and remain independent over $K$. The multiplicative obstruction comes from moving a point singularity in a Sobolev map. A finite-valued defect of a measurable choice of roots can be removed locally. Rotating the singularity then forces the lift of a primitive $q$th root of unity to have order dividing $q$, although it must have order $q^2$. In positive characteristic a difference map on spaces of measurable functions gives the additive obstruction.
+
+\section{The question and the size of the obstruction}
+
+A standard Borel field is a field on a standard Borel space with Borel addition and multiplication. A field embedding is unital. Montalbán and Nies asked whether each Borel field has a Borel algebraic closure \cite[Question 2.8]{mn}. They formulate the question by adding the atomic diagram of the given field to the theory of algebraically closed fields. Thus the proposed extension may have arbitrary transcendence degree. The standard Borel version occurs again in the 2026 Tianyuan problem list \cite[Problem 5.2]{tiany}. We give a negative answer to both formulations.
+
+For an extension $K/F$ we allow a Polish space $Z$ of names with a Borel equivalence relation $E$, so that $K=Z/E$. The graphs of the field operations on names must be Borel, as must the single relation
+\[
+                    \{(a,z)\in F\times Z:[z]_E=a\text{ in }K\}.
+\]
+Call this a \emph{Borel presentation over $F$}. This is the quotient convention of \cite[Definition 2.4]{mn}, and includes any standard Borel field receiving a Borel embedding of $F$. One may use a standard Borel space in place of $Z$ by choosing a compatible Polish topology. There is no requirement of a Borel transversal of $E$.
+
+Write $\cardc=2^{\aleph_0}$, let $G_K$ be the absolute Galois group of $K$ with its profinite topology, and use topological abelianization, that is, quotient by the closure of the commutator subgroup. In positive characteristic $p$ put $\AS(y)=y^p-y$.
+
+\begin{theorem}\label{th:main}
+In characteristic zero and in each prime characteristic there is a perfect standard Borel field $F$ containing an algebraic closure of its prime field such that every field $K$ with a Borel presentation over $F$ satisfies
+\[
+                    G_K^{\ab}\ \cong\ \widehat{\Z}^{\,\cardc}.
+\]
+More precisely, for every prime $q$ the image of restriction
+\[
+          \Hom_{\rm cont}(G_F,\F_q)\longrightarrow
+          \Hom_{\rm cont}(G_K,\F_q)
+\]
+has dimension $\cardc$ over $\F_q$. For each $K$ one may choose a continuous surjection $G_F\to\widehat{\Z}^{\,\cardc}$ which remains surjective on composition with $G_K\to G_F$.
+\end{theorem}
+
+We fix compatible separable closures when writing restriction. The choice has no effect on characters. The exponent on a profinite group denotes a product, with its product topology. The dimension statement is maximal even by cardinality, since $|K|=\cardc$. In particular none of these extensions can be separably closed.
+
+The following parameter version is the main step. A subset of a Polish space is meager if it is a countable union of nowhere dense sets. All parameter groups below are nonempty and have no isolated points.
+
+\begin{theorem}\label{th:param}
+One field $F$ as in Theorem~\ref{th:main} admits the following fixed families.
+\begin{enumerate}
+\item For each prime $q$ different from the characteristic there are an abelian Polish group $A_q$ and an injective Borel homomorphism $j_q:A_q\to F^\times$. For every $K$ as above the subgroup
+\[
+               \{u\in A_q:j_q(u)\in K^{\times q}\}
+\]
+is meager.
+\item In characteristic $p>0$ there are an abelian Polish group $W$ of exponent $p$ and an injective Borel homomorphism $X:W\to(F,+)$ such that for every such $K$ the subgroup
+\[
+                      \{w\in W:X(w)\in\AS(K)\}
+\]
+is meager.
+\end{enumerate}
+For each prime and each $K$ a Cantor set of parameters can be selected whose images are linearly independent modulo the corresponding subgroup of $K^\times$ or $(K,+)$.
+\end{theorem}
+
+No single unsolvable polynomial could have this role. Any one polynomial over a standard Borel field splits in some finite extension, which admits a Borel presentation by choosing a finite basis and the multiplication table. The force of the theorem is in the joint presentation of all the parameters. Even a countable list of Borel extensions over $F$ leaves a common comeager set of unsolved equations in each family.
+
+The result is compatible with positive results using series expansions. For example, a Borel presentation in a Hahn field over a countable ordered exponent group, with coefficients admitting a standard Borel algebraically closed extension, gives a standard Borel algebraic closure \cite{hahn}. The present construction uses finite sums over an uncountable group and its fraction field. The negative answer also gives a field-theoretic instance of the failure of Borel completeness proved by Hjorth and Nies \cite{hn}. We explain the logical consequence in Section~\ref{sec:consequences}.
+
+\subsection*{How the obstruction works}
+For square roots, the central example is a path of circle-valued functions from $1$ to $-1$. It can be deformed into its pointwise inverse through paths with the same endpoints. If square roots could be chosen in a Borel extension, their multiplication defects would be signs. A category argument corrects these signs near $1$, giving a multiplicative choice for small increments. Multiply the chosen lifts of the increments along the path. Homotopy makes the resulting square root of $-1$ equal to its inverse, a contradiction.
+
+Two features are essential. First, the path must live in a group that embeds in the multiplicative group of a standard Borel field. Taking all measurable circle-valued functions would supply far too many elements of order two. One integrable weak derivative removes all the nonconstant torsion and still allows a moving singularity in dimension two. Second, a field with a quotient presentation may have many names for one root. We do the regularity argument on the parameter group and test equations on names. At no stage is a topology put on the target field.
+
+\section{A local correction on the parameter group}\label{sec:local}
+
+We recall the descriptive set theoretic facts we need, in the terminology of \cite{kechris}. A set has the Baire property if it differs from an open set by a meager set. Analytic sets have this property. Write $\Cx$ for the $\sigma$-algebra generated by analytic sets on a standard Borel space. Inverse images under Borel maps preserve $\Cx$, and its members on Polish spaces have the Baire property. The Jankov--von Neumann uniformization theorem gives a $\Cx$-measurable choice from a nonempty analytic section on a standard Borel parameter space when all sections are nonempty.
+
+We will sometimes need a finite-valued function to have the Baire property after precomposition by \emph{every} Borel map from a Polish space. This holds for a $\Cx$-measurable function. The extra care matters when we later evaluate functions on a small subgroup, where a meager exceptional set in the ambient group could contain the whole subgroup.
+
+\begin{lemma}\label{lem:local}
+Let $P$ be an abelian Polish group, written additively. Let $D$ be a countable abelian group and $c:P^2\to D$ a $\Cx$-measurable function satisfying
+\[
+             c(x,h)+c(x+h,y)=c(h,y)+c(x,h+y).                  \tag{1}
+\]
+There are a symmetric open identity neighborhood $U$ and a function $b:U\to D$ such that
+\[
+            c(h,k)=b(h)+b(k)-b(h+k)\quad(h,k,h+k\in U).         \tag{2}
+\]
+For every Borel map $f:S\to U$ from a Polish space, $b\circ f$ has the Baire property.
+\end{lemma}
+\begin{proof}
+Since the range is countable, some value of $c$ occurs on a comeager subset of a nonempty open rectangle $O\times V$. Choose nonempty open $O_0\subset O$, $V_0\subset V$ and a symmetric open neighborhood $U$ of zero so that
+\[
+                  O_0+U\subset O,\qquad U+V_0\subset V.
+\]
+Shrinking $U$ further, arrange $O_0\cap(O_0-h)\ne\varnothing$ for each $h\in U$.
+
+Fix any $h\in U$. On a comeager subset of $O_0\times V_0$ the second and fourth terms in (1) equal the chosen value, by translation of the rectangle. Hence $c(x,h)=c(h,y)$ there. By the Kuratowski--Ulam theorem there is a unique $b(h)$ with
+\[
+                c(x,h)=b(h)\quad\text{for comeager many }x\in O_0.
+\]
+Indeed one can fix a single $y$ with comeager section in $O_0$. This argument is valid for each $h$, with the comeager set allowed to depend on $h$.
+
+For $h,k,h+k\in U$ take $x$ in the nonempty open set $O_0\cap(O_0-h)$ satisfying the three generic identities for $c(x,h)$, $c(x+h,k)$ and $c(x,h+k)$. Substituting in (1) proves (2).
+
+For $d\in D$, the set $\{(s,x)\in S\times O_0:c(x,f(s))=d\}$ has the Baire property. Replace it by an open set modulo a meager set. By Kuratowski--Ulam, outside a meager set of $s$ the sections differ by a meager set. The open section is comeager exactly when it meets every nonempty member of a countable open basis of $O_0$. This is a Borel test on $s$, since projections of open sets are open. The parameters with $b(f(s))=d$ thus have the Baire property.
+\end{proof}
+
+For comparison, Richter \cite{richter} studies global splitting for Borel abelian extensions of finite-dimensional real vector groups with countable kernel. Here we need a local statement for groups of functions, and the functions on names need only the regularity supplied by uniformization.
+
+\begin{corollary}\label{cor:section}
+Suppose an abstract abelian group extension of $P$ by $D$ has a set-theoretic section $s$ with $\Cx$-measurable defect $c(x,y)=s(x)+s(y)-s(x+y)$ in the kernel $D$. On $U$ as above,
+\[
+                            \lambda(h)=s(h)-b(h)
+\]
+is a lift with $\lambda(h+k)=\lambda(h)+\lambda(k)$ whenever $h,k,h+k\in U$.
+\end{corollary}
+\begin{proof}
+Associativity gives (1), and (2) gives the assertion.
+\end{proof}
+
+In multiplicative notation replace sums by products and subtraction by division. The lift takes the identity to the identity and respects inverses in $U$. Only its algebraic local property will enter the path argument.
+
+\begin{lemma}\label{lem:names}
+Let $j:P\to F^\times$ be a Borel homomorphism, $q$ a prime different from the characteristic, and assume $F$ contains all $q$th roots of unity. For a Borel presentation of $K$ over $F$, the subgroup of $u$ for which $j(u)$ has a $q$th root in $K$ is analytic. If nonmeager, it is open and on it one can choose roots with $\Cx$-measurable defect in $\mu_q$. The same statements hold in characteristic $p>0$ with $j:P\to(F,+)$, the map $\AS$ in place of the power map, and kernel $\F_p$.
+\end{lemma}
+\begin{proof}
+On names, equality of two field terms with constants from $F$ is a Borel relation, uniformly in the finitely many parameters from $F$. Existentially supply names for the intermediate results and the named parameters. All the tests are Borel, so term equality is analytic. The same argument using inequivalence of the final names makes the complement analytic, by totality and uniqueness in the quotient. This proves the assertion by the analytic separation theorem.
+
+The relation between a parameter and a name for a root is therefore Borel, and its projection is analytic. This projection is a subgroup by the homomorphism property of the two maps involved. If nonmeager it is open by the Pettis theorem. On this open subgroup, which is Polish, uniformize the root relation by a $\Cx$-measurable map to $Z$. Passing to the underlying elements gives a section of the pullback extension, whose elements in the multiplicative case are pairs $(u,r)$ with $r^q=j(u)$.
+
+For each $d\in\mu_q$ test whether the two roots at $x,y$ multiply to $d$ times the root at $xy$. This is a Borel relation on three names. The triple of chosen names is $\Cx$-measurable because the parameter maps are Borel. Exactly one of these finitely many tests holds. Thus the defect is $\Cx$-measurable. For the additive case use the tests $r_x+r_y=r_{x+y}+d$, $d\in\F_p$.
+\end{proof}
+
+\section{Moving a singularity}\label{sec:vortex}
+
+\subsection{Lifts of increments}
+Suppose an abelian topological group $P$ has an abstract abelian group extension and a local homomorphic lift $\lambda$ on an open symmetric neighborhood of the identity, as in Corollary~\ref{cor:section}. Use multiplicative notation. For a continuous path $\gamma:[0,1]\to P$ beginning at $1$, define
+\[
+       L(\gamma)=\prod_{i=1}^m
+       \lambda\!\left(\gamma(t_{i-1})^{-1}\gamma(t_i)\right),
+                     \quad 0=t_0<\cdots<t_m=1.                 \tag{3}
+\]
+Here and below all paths used for an open subgroup are paths in that subgroup. Take the partition so fine that all differences within each subinterval belong to the neighborhood of definition.
+
+\begin{lemma}\label{lem:path}
+The element in (3) is independent of the sufficiently fine partition, projects to $\gamma(1)$, and is invariant under homotopies fixing both endpoints. It is multiplicative under pointwise products of paths beginning at $1$.
+\end{lemma}
+\begin{proof}
+Such partitions exist by compactness and continuity. Inserting one point does not change the product, by the local law for the two new increments and their product. Common refinement proves independence, and the projection telescopes. For a homotopy, take a rectangular mesh of the parameter square so fine that all differences of values within a cell lie in the neighborhood. The two edge routes from the lower left corner to the upper right have equal lifted products, each the lift of the diagonal increment. Multiplying over cells cancels interior edges. The fixed ends contribute identities. For two paths take a common fine partition for both and their product. The local law gives multiplicativity at each step, and commutativity gives it for the full product.
+\end{proof}
+
+\subsection{Thin torsion and a family of paths}
+
+Let $\Omega$ be the open unit disk in $\C$, with planar Lebesgue measure, and $\T$ the complex unit circle. We use the strong Sobolev space
+\[
+         B=W^{1,1}(\Omega,\T)
+          =\{u\in W^{1,1}(\Omega,\C): |u|=1\text{ a.e.}\}.
+\]
+Elements are equivalence classes modulo almost everywhere equality. The norm on the ambient space is the sum of the $L^1$ norms of the function and its two weak first derivatives. We recall the properties relevant here. The lifting theory of circle-valued Sobolev maps, including point singularities, is studied in \cite{bmp}. Our lifts in (3) concern paths in the space of maps and have an abstract group as target.
+
+\begin{lemma}\label{lem:sob}
+With pointwise multiplication $B$ is an abelian Polish group. All its elements of finite order are constant.
+\end{lemma}
+\begin{proof}
+The unit modulus condition is closed in $L^1$. The ambient Sobolev space is a separable Banach space, equivalently the closed graph of the weak derivatives in a finite product of $L^1$ spaces. The product rule for bounded Sobolev functions applies, as follows also by local convolution with mollifiers, keeping uniform bounds and using $L^1$ convergence of the derivatives. If $u_n\to u$ and $v_n\to v$ in $B$, for each first derivative $\partial$ we have
+\[
+ \|u_n\partial v_n-u\partial v\|_1
+ \le \|\partial v_n-\partial v\|_1+\int_\Omega |u_n-u|\,|\partial v|.
+\]
+The second term tends to zero by the uniform bound $2$ on the difference and convergence in measure, first truncating $|\partial v|$. This and the other product term prove continuity. Inversion is complex conjugation. If $u^r=1$ for $r\ge1$, then $r u^{r-1}\partial u=0$ almost everywhere, so both derivatives vanish. A function with zero weak gradient on a connected open set is constant, as one sees by convolution on interior disks.
+\end{proof}
+
+Fix a prime $q$ and set $\zeta=\exp(2\pi i/q)$. Define the closed subgroup
+\[
+         A_q=\left\{u\in B:\ \prod_{j=0}^{q-1}u(\zeta^j z)=1
+                                           \text{ a.e. in }z\right\}.
+\]
+Rotation acts continuously by pullback, so the condition is closed. By Lemma~\ref{lem:sob} its torsion subgroup is exactly the group $T_q$ of constant $q$th roots of unity. In particular $A_q/T_q$ is torsion-free.
+
+For $w\in\C$ let
+\[
+    u_w(z)=\frac{z-w}{|z-w|},\qquad
+    h(w)(z)=\frac{u_w(z)}{u_w(\zeta z)} .
+\]
+The value at a single exceptional point is immaterial. Define $h(\infty)=1$ on the one-point compactification of the plane.
+
+\begin{lemma}\label{lem:sing}
+The map $h:\C\cup\{\infty\}\to A_q$ is continuous, $h(0)=\zeta^{-1}$, and
+\[
+                   \prod_{j=0}^{q-1}h(\zeta^j w)=1             \tag{4}
+\]
+for every $w$, with rotations fixing infinity.
+\end{lemma}
+\begin{proof}
+The classical derivative of $u_0$ away from zero is bounded in norm by a constant times $|z|^{-1}$, locally integrable in two dimensions. Integration by parts outside a disk of radius $\epsilon$ has an extra boundary term bounded by a constant times $\epsilon$ against any fixed smooth compactly supported test function. Thus the classical derivative represents the weak derivative on the plane. For bounded $w$, continuity of $w\mapsto u_w$ on $\Omega$ in $W^{1,1}$ follows from translation continuity in $L^1$ for the function and its derivatives on a larger disk, using a cutoff equal to one on all relevant translates. Hence $h$ is continuous at finite $w$.
+
+For $|w|>2$, $u_w$ is uniformly within $O(|w|^{-1})$ of the constant $-w/|w|$, and both derivatives are $O(|w|^{-1})$ on $\Omega$. Forming the quotient gives convergence to $1$ in $W^{1,1}$ as $|w|\to\infty$. The defining product for $A_q$ telescopes. Also
+\[
+ u_{\zeta^j w}(z)=\zeta^j u_w(\zeta^{-j}z),\qquad
+ h(\zeta^j w)(z)=h(w)(\zeta^{-j}z),
+\]
+so (4) is the same telescoping identity in the parameter. Evaluation at $w=0$ gives the asserted constant.
+\end{proof}
+
+\begin{proposition}\label{prop:kum}
+Let $F$ be a standard Borel field of characteristic different from $q$, and $j:A_q\to F^\times$ a Borel homomorphism nontrivial on $T_q$. For every field $K$ with a Borel presentation over $F$, $j^{-1}(K^{\times q})$ is meager.
+\end{proposition}
+\begin{proof}
+The image of $T_q$ supplies all $q$th roots of unity. If the subgroup were nonmeager, Lemma~\ref{lem:names} and Corollary~\ref{cor:section} would give a local homomorphic lift on this open subgroup to the group of pairs $(u,r)$ with $r^q=j(u)$. The subgroup is also closed, so it contains every path from $1$ in $A_q$.
+
+Take a path $w(t)$ down the positive real ray from infinity to zero, for instance $w(t)=(1-t)/t$ for $t>0$. Each of the paths $\gamma_j(t)=h(\zeta^j w(t))$ starts at $1$ and ends at $\zeta^{-1}$. Rotating through intermediate angles gives homotopies with both endpoints fixed, entirely within the subgroup by the same path observation. By Lemma~\ref{lem:path}, all $L(\gamma_j)$ equal a single pair $(\zeta^{-1},r)$. Their product is the identity by (4) and multiplicativity. Thus $r^q=1$. But the defining relation of this pair gives $r^q=j(\zeta^{-1})\ne1$.
+\end{proof}
+
+The paths also show that $A_q$ is nondiscrete. In this construction the topological circle is used only in defining the group of parameters. Only the finite constants $T_q$ need to be identified with scalars in the field. This is why the argument works in positive characteristic as well.
+
+\section{Realizing the multiplicative parameters in a Borel field}\label{sec:ring}
+
+A quotient of the set of fraction expressions by a Borel equivalence relation would be inadequate for the source field. We need unique representatives with Borel operations. We give the details of this step.
+
+Fix the desired characteristic, and let $k$ be a countable algebraic closure of its prime field with the discrete Borel structure. Write $\mathcal P$ for the primes different from the characteristic, so that $\mathcal P$ contains all primes in characteristic zero. For $q\in\mathcal P$ put $B_q=A_q/T_q$ and use additive notation for the quotients. Each admits a Borel section $s_q$ taking zero to $1$. Indeed, fix a Borel linear order on $A_q$ by a Borel injection into the reals, take the least of the finitely many translates, and adjust the choice at the identity. This also presents $B_q$ as a standard Borel group. Choose an injection of groups $\iota_q:T_q\to k^\times$.
+
+Let $B_*=\bigoplus_{q\in\mathcal P} B_q$, coded by tuples of finite support in the countable product. It is a torsion-free standard Borel abelian group. Define
+\[
+   d(b,c)=\prod_{q\in\mathcal P}
+        \iota_q\!\left(s_q(b_q)s_q(c_q)s_q(b_q+c_q)^{-1}\right).
+\]
+This finite product is a Borel symmetric normalized cocycle, by associativity in the $A_q$. Form the $k$-algebra $R$ of formal finite sums of the symbols $e_b$, $b\in B_*$, with multiplication
+\[
+                  e_be_c=d(b,c)e_{b+c},\qquad e_0=1.
+\]
+It is commutative and associative. Formal sums are uniquely coded by sorted lists of distinct indices with nonzero coefficients, and ring operations are Borel. If $\bar u$ is the class of $u\in A_q$, also viewed as supported at $q$ in $B_*$, the formula
+\[
+             j_q(u)=\iota_q\big(u\,s_q(\bar u_q)^{-1}\big)e_{\bar u}
+                                                                    \tag{5}
+\]
+defines an injective Borel homomorphism to the units of $R$. The cocycle is exactly the scalar needed for multiplicativity. Comparing indices and then constant factors proves injectivity.
+
+\begin{lemma}\label{lem:laurent}
+The ring $R$ is a domain. If $L\subseteq M$ are finitely generated subgroups of $B_*$, a pair of nonzero relatively prime elements in $R_L=\bigoplus_{b\in L} k e_b$ remains relatively prime in $R_M$.
+\end{lemma}
+\begin{proof}
+A finitely generated subgroup $L$ is free abelian of finite rank. For a basis $b_1,\ldots,b_r$, the assignment $t_i\mapsto e_{b_i}$ identifies $R_L$ with a Laurent polynomial ring over $k$. Each Laurent monomial becomes a nonzero multiple of a distinct $e_b$, accounting for all indices in $L$. Thus $R_L$ is factorial and its units are the nonzero scalar monomials. Any two finite sums lie in such a ring, proving the domain assertion.
+
+As an $R_L$-module, $R_M$ is free, with one $e_b$ for each coset of $L$ in $M$, choosing a representative of the coset. For relatively prime $f,g\in R_L$, multiplication by $g$ is injective on $R_L/(f)$ by unique factorization. It stays injective on $R_M/(f)$ by this direct sum decomposition. A common irreducible divisor $a$ in $R_M$ would make the nonzero class of $f/a$ annihilated by $g$, a contradiction.
+\end{proof}
+
+This argument includes extensions of lattices of finite index. Such extensions can split irreducible factors. What matters for fractions is the preservation of relative primeness.
+
+\begin{proposition}\label{prop:frac}
+The field $F_0=\Frac(R)$ admits a standard Borel presentation in which the inclusion of $R$ is Borel.
+\end{proposition}
+\begin{proof}
+Give zero the code $(0,1)$. For a nonzero numerator and denominator take the subgroup $L$ generated by their two finite supports. In $R_L$ divide by a greatest common divisor to obtain a relatively prime pair $(f,g)$. To normalize the remaining unit, for each index $b$ of $g$ multiply both entries by $e_{-b}$ and then by the scalar making the coefficient at zero of the denominator equal to $1$. Choose the least pair in this finite list using a fixed Borel linear order on pairs of sums.
+
+To check independence, compare any two expressions of the same nonzero fraction in the lattice generated by the two original lattices. Both reduced pairs are relatively prime there by Lemma~\ref{lem:laurent}. Cross multiplication in this factorial ring makes them differ by a common unit. Such a unit translates the support and rescales the monomials with the cocycle factors. The lists of normalized pairs agree exactly. Indeed after moving corresponding denominator terms to zero the two pairs differ by a scalar only, and normalizing that coefficient removes the scalar.
+
+We detail the Borel choices. From a finite list of support elements, enumerate integer combinations of the list and finite tuples of these combinations. A tuple is a basis of the generated subgroup if every listed element is an integer combination of the tuple and every nonzero integer vector gives a nonzero combination of its entries. Both are countable Borel tests. Choose the first such tuple, including the empty tuple in rank zero. Coordinates are obtained by the same countable searches. Conversion to Laurent polynomials uses only finitely many evaluations of the cocycle and field operations, including the inverses of the monomials. For each rank the Laurent ring over $k$ is countable, so one may fix a greatest common divisor operation there once and for all. Conversion back and the finite normalization are Borel as well.
+
+We have a Borel idempotent on fraction expressions, and its fixed points form the required standard Borel space. Ordinary fraction arithmetic followed by the idempotent gives Borel operations. Sending $f$ to the normalized pair for $(f,1)$ proves the last assertion.
+\end{proof}
+
+At this point Proposition~\ref{prop:kum} already answers the algebraic closure question in every characteristic. In characteristic zero we take $F=F_0$. In positive characteristic we will enlarge $F_0$ to address degree equal to the characteristic and then take a perfect closure. The argument of Proposition~\ref{prop:kum} continues to apply because the maps in (5) remain Borel injections.
+
+\section{The additive obstruction in characteristic \texorpdfstring{$p$}{p}}\label{sec:add}
+
+Closedness under $p$th roots in characteristic $p$ is easy to obtain by taking a perfect closure. To detect cyclic extensions of degree $p$ we must instead obstruct the separable equation $y^p-y=x$.
+
+\subsection{A difference map}
+Use Lebesgue probability measure on $I=[0,1]$ and its square, and put
+\[
+         V=L^0(I,\F_p),\qquad W=L^0(I^2,\F_p),
+        \qquad (\delta v)(s,t)=v(s)-v(t).
+\]
+These are additive groups of measurable functions modulo almost everywhere equality, with distance equal to the measure of the set on which two functions differ. They are nondiscrete Polish groups. Simple functions based on rational intervals or rectangles are dense, and a sequence with summable successive distances stabilizes almost everywhere, which gives completeness by taking subsequences. Both groups are path connected. Multiplying a function by the indicator of the first coordinate belonging to $[0,t]$ gives a continuous path from zero to that function. The map $\delta$ is continuous and linear over $\F_p$, and Fubini's theorem gives $\ker\delta=\F_p$, the constant functions.
+
+\begin{proposition}\label{prop:add}
+Suppose a standard Borel field $F$ in characteristic $p$ admits additive Borel maps $X:W\to F$ and $Y:V\to F$ with
+\[
+          Y(c)=c\quad(c\in\F_p),\qquad
+          X(\delta v)=Y(v)^p-Y(v).                              \tag{6}
+\]
+For every $K$ with a Borel presentation over $F$, the subgroup $X^{-1}(\AS(K))$ is meager.
+\end{proposition}
+\begin{proof}
+Otherwise it is open by Lemma~\ref{lem:names} and equals $W$ by connectedness. Choose names for roots as in that lemma. Write $r(w)$ for the underlying root. Corollary~\ref{cor:section}, applied to the pullback extension, gives an additive local choice $\lambda(w)=r(w)-b(w)$ on a neighborhood $U$ of zero, where $b$ takes values in $\F_p$.
+
+Choose $m$ so large that the closed ball of radius $1/m$ about zero lies in $U$. Partition $I^2$ into $m$ equal vertical strips up to null boundaries, and let $P_i$ be multiplication by the indicator of strip $i$. Define
+\[
+                       S(w)=\sum_{i=1}^m\lambda(P_i w).
+\]
+For each strip, the whole subgroup of functions supported on the strip is in $U$, so $S$ is additive. Also $\AS(S(w))=\sum_i X(P_iw)=X(w)$. Thus
+\[
+                     \chi(v)=Y(v)-S(\delta v)
+\]
+is a homomorphism from $V$ to $\F_p$ by (6).
+
+Here the regularity of $\chi$ requires care. For each $d\in\F_p$, the equality $Y(v)-\sum_i r(P_i\delta v)=d$ is a Borel term test in the parameter $Y(v)$ and the chosen names. Its truth set is in $\Cx$ by the Borel maps $P_i\delta$ and the choice of names. The corrections $b(P_i\delta v)$ have the Baire property by Lemma~\ref{lem:local}. Taking the finitely many possibilities for the corrections shows that every fiber of $\chi$ has the Baire property. One fiber is nonmeager, hence so is the kernel. Pettis gives an open kernel and connectedness forces $\chi=0$. But $\chi(1)=1$ by (6) and $\delta1=0$.
+\end{proof}
+
+The point is that an arbitrary choice of Artin--Schreier roots on $W$ would yield an additive choice after local correction and a finite partition. On the image of $\delta$ this would have to agree with the prescribed roots on $V$ up to a measurable character. The constants rule this out.
+
+\subsection{Rational functions with linearly indexed variables}
+We first record a coding fact for vector spaces over a finite field. Let $B$ be a standard Borel field of characteristic $p$ and $W$ a standard Borel $\F_p$-vector space. Form $B(X_W)$ with symbols $X(w)$, linear in $w$ over $\F_p$, and freely transcendental on each linearly independent list. Algebraically it is the fraction field of the symmetric algebra on $B\otimes_{\F_p}W$ over $B$.
+
+\begin{lemma}\label{lem:rational}
+The field $B(X_W)$ has a standard Borel presentation in which $B$ and $W$ map Borelly by the constant inclusion and $X$.
+\end{lemma}
+\begin{proof}
+For each finite-dimensional subspace $U\le W$ use a sorted finite list of all its elements in a fixed Borel linear order on $W$. This is a Borel collection of codes because the finite closure tests use the finite field $\F_p$. Choose a basis greedily from the list. In these coordinates use rational functions in $d=\dim U$ variables over $B$. Subspace inclusions are implemented by substitution of linear forms.
+
+For two such subspaces we have
+\[
+          B(X_U)\cap B(X_{U'})=B(X_{U\cap U'}).
+\]
+Indeed extend a basis of the intersection separately in $U,U'$. The two lists of extra variables together are algebraically independent over the common field. A rational function in one list equal to a function in the other is constant over that field, by clearing denominators and comparing coefficients in the first list.
+
+For fixed $d$, give each rational function a unique expression as follows. Starting with a fraction $f/g$, seek numerator and nonzero denominator $a,b$ of total degrees at most $m$ with $ag=bf$. This is a finite homogeneous linear system over $B$. Increase $m$ from zero until its solution space has a vector with nonzero denominator part. Use the first vector with this property in the ordered nullspace basis obtained by reduced row echelon form, using a fixed order of monomials. The solution space at each $m$ depends only on the rational function, so the resulting expression is unique and Borel in the original fraction. This procedure also tests membership in the field of a subspace. Use a basis adapted to that subspace and require $a,b$ to involve just its variables. The search for some $m$ is a countable union of Borel tests.
+
+A given expression in $B(X_U)$ therefore has a least supporting subspace, found by checking the finitely many subspaces of $U$ and using the intersection identity. This least space is independent of any larger space in which the element is viewed. Reexpress the element in the chosen basis of that least space by the same linear systems. The normalized codes are the fixed points of this Borel procedure. Arithmetic takes place over the sum of the two supports followed by normalization. This proves all the claims.
+\end{proof}
+
+\subsection{Putting in the prescribed roots}
+Apply Lemma~\ref{lem:rational} with $B=F_0$ and the space $W$ of the difference map. Put $B_0=F_0(X_W)$ and $U=V/\F_p$. This quotient has a standard Borel presentation by the finite-class construction used above. Write $\bar\delta:U\to W$ for the induced injection. We will take an algebraic extension of $B_0$.
+
+For a finite-dimensional subspace $L\le U$, choose a basis $u_1,\ldots,u_d$ by the sorted-list rule and Borel lifts $v_i\in V$ of the basis elements. Use the algebra
+\[
+  B_L=B_0[y_1,\ldots,y_d]\big/
+     \big(y_i^p-y_i-X(\bar\delta u_i):1\le i\le d\big).           \tag{7}
+\]
+Denote the residue classes by the same letters. For any $v$ with class in $L$ there is a unique expression $v=c+\sum_i a_i v_i$ over $\F_p$, with $c$ constant. Set $Y_L(v)=c+\sum_i a_i y_i$. These expressions satisfy (6) on this part of $V$.
+
+\begin{lemma}\label{lem:tower}
+Each $B_L$ is a field of degree $p^d$ over $B_0$. For $L\subseteq M$ there is a unique $B_0$-embedding into $B_M$ taking $Y_L(v)$ to $Y_M(v)$ wherever defined. In the resulting directed union,
+\[
+                        B_L\cap B_{L'}=B_{L\cap L'} .
+\]
+\end{lemma}
+\begin{proof}
+Division by the separate monic polynomials in (7) gives a basis of $p^d$ monomials with all exponents below $p$. Since the $\bar\delta u_i$ are independent, the $X(\bar\delta u_i)$ are part of a transcendence basis giving a rational function field, by extending the list to an $\F_p$-basis of $W$. In this paragraph the basis is used only to verify a field identity. Over the field $D$ of the remaining variables with coefficients in $F_0$, write these $d$ indeterminates as $x_i$. The ring
+\[
+ D[x_1,\ldots,x_d,y_1,\ldots,y_d]/(y_i^p-y_i-x_i:1\le i\le d)
+\]
+is a polynomial ring in the $y_i$. The polynomials $y_i^p-y_i$ are algebraically independent, for example by their leading monomials. Localizing at the nonzero polynomials in the $x_i$ gives (7), hence a domain. A finite-dimensional domain over a field is a field.
+
+The prescribed images of the $y_i$ satisfy the equations by (6) in $B_M$. This gives the embeddings and shows that they compose. In $B_{L+L'}$ the translations
+\[
+                  Y(v)\longmapsto Y(v)+\varphi(\bar v),
+                  \qquad \varphi\in (L+L')^*
+\]
+over $B_0$ are all automorphisms, by the equations and the degree just proved. The fixed field of the annihilator of $L$ is $B_L$, by inclusion and degree. The two annihilators for $L,L'$ sum to the annihilator of $L\cap L'$. Taking fixed fields proves the formula.
+\end{proof}
+
+\begin{proposition}\label{prop:buildadd}
+There is a standard Borel extension $F_1$ of $F_0$ in characteristic $p>0$ with Borel maps $X,Y$ as in (6), both injective.
+\end{proposition}
+\begin{proof}
+Use the union in Lemma~\ref{lem:tower}. Over each finite $L$ record the $p^d$ coefficients in $B_0$ in the indicated monomial basis. Multiplication uses (7) to reduce exponents, and inversion solves the finite linear system for multiplication by a nonzero element. For $L\subseteq M$, finding the coefficients of each lifted $v_i$ in the lifted basis for $M$ together with a constant requires just a finite search over $\F_p$. Thus the matrix for the embedding is Borel.
+
+For an element over $M$, membership in any $B_L$ with $L\subseteq M$ is tested by the column span of that matrix. There are only finitely many such $L$. Select the least support by the intersection formula and solve for its unique coefficients. As before this yields a Borel idempotent, with arithmetic on its fixed points performed by first passing to the sum of the supports. The constructions of $X(w)$ and $Y(v)$ use respectively the base and the span of the class of $v$, so are Borel. The map $X$ is injective by construction. If $Y(v)=0$, then $X(\delta v)=0$, hence $v$ is constant and $v=0$ by (6).
+\end{proof}
+
+\subsection{Perfect closure}
+In positive characteristic take $F$ to be the perfect closure of $F_1$. The Frobenius map on $F_1$ is a Borel injection, so its range is Borel and its inverse on the range is Borel by Lusin--Souslin. Code an element as $a^{1/p^m}$, $a\in F_1$, at the least possible level $m\ge0$. While $m>0$ and $a$ belongs to the Frobenius range, take its unique root and lower $m$ by one. Equality can be checked at a common level by powering numerators, and minimal codes are unique. The two operations are Borel by passing to a common level and reducing. This gives the promised perfect standard Borel field, retaining all the maps constructed so far.
+
+\section{Independent extensions and the abelian quotient}\label{sec:consequences}
+
+\subsection{Perfect sets of independent parameters}
+Fix $K$ with a Borel presentation over $F$. For each prime distinct from the characteristic, (5) and Proposition~\ref{prop:kum} give the required meager subgroup. Proposition~\ref{prop:add} and the construction of $F$ give the remaining prime in positive characteristic.
+
+Let $P$ denote the parameter group in one of these cases, written additively for this paragraph, and let $N$ be the meager subgroup. The quotient $P/N$ has exponent $q$, because $q$ times any parameter maps to a $q$th power in the multiplicative case and is zero in the additive case. For every $m\ge1$ and nontrivial list of coefficients modulo $q$, the relation
+\[
+                        \sum_{i=1}^m a_i x_i\in N
+\]
+is meager in $P^m$. Multiply the coefficients modulo $q$ by a unit to make one coefficient $1$. This preserves the test, and the resulting sum map is continuous and open, since the coordinate with coefficient $1$ enters by translation. Preimages of meager sets under a continuous open map are meager. By the Mycielski theorem for countably many meager relations \cite{kechris}, there is a Cantor set in $P$ avoiding all these relations on tuples of distinct points. This proves Theorem~\ref{th:param}. The same reasoning works for countably many specified targets simultaneously by taking all the associated meager relations.
+
+\subsection{Characters of prime order}
+For $q$ different from the characteristic, identify $\mu_q$ with the additive group $\F_q$ by fixing a primitive root in $k$. The Kummer character of $a\in K^\times$ sends $g\in G_K$ to $g(r)/r$, where $r^q=a$. For $q=p$ in characteristic $p$ the Artin--Schreier character of $a\in K$ sends $g$ to $g(r)-r$ for $\AS(r)=a$. In either case the value is independent of the choice of root and the assignment is a homomorphism. The character vanishes exactly when there is a root in $K$, since the polynomials are separable and a root fixed by all of $G_K$ belongs to $K$.
+
+On parameters coming from $F$ these are restrictions of the same characters over $F$. Theorem~\ref{th:param} therefore gives dimension at least $\cardc$ for the image of restriction at each prime. There are at most $\cardc$ continuous characters to each finite group, since $|K|=\cardc$ and the kernel of such a character cuts out a finite Galois extension in a fixed separable closure. There are at most $\cardc$ such extensions by the primitive element theorem. This proves the dimension assertion. For each prime any finite subfamily of the independent characters maps onto the corresponding product of copies of $\F_q$, since every proper vector subspace would impose a linear relation. Equivalently the associated cyclic extensions of prime degree remain linearly disjoint as a family over $K$.
+
+\subsection{Lifting characters}
+For clarity we give the field argument that passes from prime degree to the full abelian quotient. The primary case in positive characteristic needs a different lift from the prime-to-characteristic case.
+
+\begin{lemma}\label{lem:lift}
+Let $J$ be any field containing an algebraic closure of its prime field. For $m\ge1$ every surjective continuous character
+\[
+                       G_J\longrightarrow\Z/q^m\Z
+\]
+lifts to a continuous character onto $\Z/q^{m+1}\Z$ reducing to the given one.
+\end{lemma}
+\begin{proof}
+Write $n=q^m$ and let $L/J$ be the cyclic extension cut out by the character, with generator $\sigma$ corresponding to $1$.
+
+If $q$ differs from the characteristic choose $\eta\in J$ of order $qn$, and set $\xi=\eta^q$. There is $y\in L^\times$ with $\sigma y=\xi y$. Indeed the operator $\sum_{j=0}^{n-1}\xi^{-j}\sigma^j$ is nonzero by linear independence of distinct field automorphisms, and any nonzero value works. If $z^q=y$ had a solution in $L$, then $\sigma z/z$ would be a $q$th root of $\xi$, hence would lie in $J$ and have order $qn$. This contradicts $\sigma^n=1$. The splitting field $L(z)$ has degree $q$ over $L$, since all roots are multiples of $z$ by elements of $\mu_q$ and the nontrivial Galois group injects into $\mu_q$. The rule $\tau|_L=\sigma$, $\tau z=\eta z$ respects the equation and gives an automorphism of order $qn$.
+
+If $q=p$ is the characteristic, choose $u\in L$ with $\Tr_{L/J}u=1$ by separability. The image of $\sigma-1$ is the trace-zero subspace, by inclusion and dimension. As $\Tr(u^p-u)=0$, choose $b\in L$ with
+\[
+                            \sigma b-b=u^p-u .
+\]
+If $b=d^p-d$ in $L$, then $u=\sigma d-d+c$ for some $c\in\F_p$. Its trace would be $nc=0$. Consequently a root of $y^p-y=b$ gives degree $p$, since the splitting field has nontrivial Galois group contained in the translations by $\F_p$. The rule $\tau|_L=\sigma$, $\tau y=y+u$ respects the equation and gives $\tau^n y=y+1$, so again the order is $qn$.
+
+In each case the resulting extension is cyclic of degree $qn$. Mapping $\tau$ to $1$ gives exactly the required lift.
+\end{proof}
+
+\subsection{Assembling the profinite quotient}
+For each prime $q$ take a basis of the image of restriction in $\Hom_{\rm cont}(G_K,\F_q)$, choosing one preimage in $\Hom_{\rm cont}(G_F,\F_q)$ per basis element. Extend the image basis to a basis of the whole character space over $K$. Both the image basis and the extended basis have cardinality $\cardc$. Use Lemma~\ref{lem:lift} successively to lift the chosen preimages over $F$ to continuous $\Z_q$-valued characters, where $\Z_q$ denotes the $q$-adic integers. Restrict these to $G_K$ and lift the remaining basis elements over $K$ there.
+
+The product of all these characters gives a continuous map
+\[
+                        G_K\longrightarrow\prod_q\Z_q^{\,\cardc}.
+\]
+It is onto. Indeed each finite block for one prime maps onto its reduction modulo $q$ by independence. In a finite product of cyclic $q$-groups a subgroup $H$ with $H+qB=B$ for the ambient product $B$ equals $B$, by iterating until $q^r B=0$. Thus every finite block at any finite precision is attained. Blocks for distinct primes are attained simultaneously by coprimality, since the order of the image in a finite product must be divisible by the order of each primary block. Compactness gives surjectivity on the full product.
+
+Every continuous character to $\Z/q^m\Z$ is a finite linear combination of the chosen $q$-adic coordinates reduced modulo $q^m$. Indeed first match the reduction modulo $q$ using the basis. Subtract these lifted terms and divide the remaining character by $q$, now taking values modulo $q^{m-1}$. Induction proves the assertion. The common kernel of all finite cyclic characters is the closed commutator subgroup, since finite quotients separate points of a profinite abelian group and characters separate points of a finite abelian group. This identifies the displayed product with $G_K^{\ab}$ topologically. Rearranging factors gives $\widehat{\Z}^{\,\cardc}$.
+
+Use just the coordinates chosen over $F$, of which there are $\cardc$ for every prime. Their product already surjects after restriction to $G_K$, by the same finite block argument. This proves the last assertion of Theorem~\ref{th:main}.
+
+\subsection{A complete Borel theory without a Borel model}
+In the language of fields add one constant for every element of $F$, indexed by its standard Borel space. Let $T_F$ be the deductive closure of the atomic and negated atomic diagram of $F$ together with the axioms for algebraically closed fields of the same characteristic. This theory is consistent by ordinary field theory and complete by quantifier elimination for algebraically closed fields. It is Borel in the space of finite sentence codes. Indeed, for each of the countably many formula patterns replace the finitely many constants by free variables, use quantifier elimination, and evaluate the resulting Boolean combination of polynomial equations in $F$. The evaluations are Borel uniformly in the tuple of parameters.
+
+A Borel model, even with general quotient names as in \cite{hn,mn}, would give a Borel presentation over $F$ of an algebraically closed field. This contradicts Theorem~\ref{th:main}. Already the individual prime-degree families show how the obstruction persists despite solvability of every finite list. For the square-root example in characteristic zero one needs only Sections~\ref{sec:local}--\ref{sec:ring} and the single prime two.
+
+\section*{Acknowledgment}
+Zirun Nie encouraged work on open questions in mathematical logic and asked that the general problem be distinguished from earlier special cases. Astra, the GPT-6-family assistant in OpenAI Codex, returned to the question after the work on Hahn fields, developed the Sobolev and additive obstructions, constructed the Borel field, proved the Galois group statements, checked the literature, and wrote the manuscript and finite verification code.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tiany}
+G. Barmpalias et al., \href{https://arxiv.org/abs/2608.26628}{Open problems in mathematical logic}, arXiv:2608.26628v2 (2026), J. He, Problem 5.2, p.~8.
+\bibitem{bmp}
+H. Brezis, P. Mironescu and A. C. Ponce, \href{https://doi.org/10.1090/conm/368/06773}{$W^{1,1}$-maps with values into $S^1$}, \emph{Contemp. Math.} 368 (2005), 69--100.
+\bibitem{hn}
+G. Hjorth and A. Nies, \href{https://doi.org/10.2178/jsl/1305810759}{Borel structures and Borel theories}, \emph{J. Symbolic Logic} 76 (2011), 461--476.
+\bibitem{kechris}
+A. S. Kechris, \href{https://doi.org/10.1007/978-1-4612-4190-4}{Classical descriptive set theory}, Graduate Texts in Mathematics 156, Springer, 1995.
+\bibitem{mn}
+A. Montalbán and A. Nies, \href{https://doi.org/10.1017/CBO9781139028592.007}{Borel structures: a brief survey}, in \emph{Effective Mathematics of the Uncountable}, Lecture Notes in Logic 41 (2013), 124--134. See \href{https://math.berkeley.edu/~antonio/papers/BorelEMU.pdf}{the authors' manuscript}, Definition 2.4 and Question 2.8.
+\bibitem{hahn}
+Z. Nie, \href{https://github.com/GhoulRabbit/borel-hahn-closures/tree/352776641bf6c675ee8e00c57168838381dd9228}{Borel algebraic closures in Hahn fields}, preprint, 6 December 2026.
+\bibitem{richter}
+L. Richter, \href{https://arxiv.org/abs/2505.07216}{All Borel group extensions of finite-dimensional real space are trivial}, arXiv:2505.07216 (2025).
+\end{thebibliography}
+\end{document}
+
