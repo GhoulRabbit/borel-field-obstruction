@@ -1,0 +1,34 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+BorelObstruction/Generic.lean  SHA-256 b94dca1f4737556fae72e803252e09e934d29d391bd27735fa4535226e2a5a10
+BorelObstruction/Correction.lean  SHA-256 eb8e5729403a06dfe79d8053df032ce25f474186dcb4c95d80a260c51a6fa993
+BorelObstruction/Strips.lean  SHA-256 dd708e3d6a6e71e7c8a6a03427b3381570d4f47a4774b2505faefe0d83758843
+BorelObstruction/Torsion.lean  SHA-256 1c1f2be17d59133b4f885d293469c0500b6fb8118f340c9c74e5b973465daca6
+BorelObstruction/Obstruction.lean  SHA-256 08ce6b342f58353de5b867733ca156c882c1b2ebb24c102424c8be6cc45b6255
+BorelObstruction/GenericHom.lean  SHA-256 e660636d4b4cc89aebc9c78249478a2c7e43412e838b8068388d77d5dd55a757
+BorelObstruction.lean  SHA-256 21e70783914aff0da2ef0aac551efe58e0e0dafa5c76415f8806d4a532eff406
+
+GenericValue.pull  [Classical.choice, Quot.sound, propext]
+GenericValue.meet  [Classical.choice, Quot.sound, propext]
+GenericValue.joint  [Classical.choice, Quot.sound, propext]
+GenericValue.popular  [Classical.choice, Quot.sound, propext]
+GenericValue.rectangle  [Classical.choice, Quot.sound, propext]
+LocalCorrection.correct  [Classical.choice, Quot.sound, propext]
+StripLift.local_sum  [Classical.choice, Quot.sound, propext]
+StripLift.strip_lift  [Classical.choice, Quot.sound, propext]
+StripLift.torsion_obstruction  [propext]
+MeasureDifference.ae_constant  [Classical.choice, Quot.sound, propext]
+MeasureDifference.unique_constant  [Classical.choice, Quot.sound, propext]
+MeasureDifference.torsion_constant  [Classical.choice, Quot.sound, propext]
+NoRoots.from_defect  [Classical.choice, Quot.sound, propext]
+NoRoots.no_roots  [Classical.choice, Quot.sound, propext]
+GenericHom.sections  [Classical.choice, Quot.sound, propext]
+GenericHom.witness  [Classical.choice, Quot.sound, propext]
+GenericHom.shift  [Classical.choice, Quot.sound, propext]
+GenericHom.strictify  [Classical.choice, Quot.sound, propext]
+GenericHom.agreement  [Classical.choice, Quot.sound, propext]
+
+6 proof modules, one aggregate import, 19 theorems.
+Exit status 0.

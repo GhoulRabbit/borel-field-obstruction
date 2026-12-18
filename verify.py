@@ -1,32 +1,146 @@
-"""Finite consistency checks for Borel fields with no Borel algebraically closed extension.
-Run with standard Python 3.10+ and assertions enabled. No external data are used.
-These checks concern finite identities. The Sobolev, category and coding proofs
-and the infinite Galois assertions are mathematical arguments in paper.pdf.
+"""Exact finite tests for Borel fields with no Borel algebraically closed extension.
+
+Python 3.10+ with assertions enabled, standard library only. These samples do
+not test a category or an infinite-field theorem. See paper.pdf for proofs.
 """
-from itertools import product, combinations
+from itertools import product
 from collections import Counter
-from math import comb, gcd
+from math import comb
 
 if not __debug__:
-    raise RuntimeError("Assertions are required")
+    raise RuntimeError("Run with assertions enabled")
 
-def rotation_tests():
-    # For fixed z, u_w(zeta^i z) are represented by distinct formal symbols.
-    # Rotation by j replaces the two subscripts by -j and 1-j.
-    counts=0
-    for q in [2,3,5,7,11,13,17,19,23,29,31]:
-        for start in range(q):
-            net=Counter()
-            for j in range(q):
-                net[(start-j)%q]+=1
-                net[(start+1-j)%q]-=1
-            assert not any(net.values())
-            counts+=1
-        # Exponents in mu_(q^2). Each possible lift of zeta^(-1) has order q^2.
-        for r in range(q):
-            a=q*r-1
-            assert (q*a)%(q*q)==q*q-q and gcd(a,q*q)==1
-    print(counts,"rotated formal product identities and the corresponding endpoint orders checked")
+
+def delta(x):
+    return tuple(a-b for a in x for b in x)
+
+
+def add(x,y):
+    return tuple(a+b for a,b in zip(x,y,strict=True))
+
+
+def sub(x,y):
+    return tuple(a-b for a,b in zip(x,y,strict=True))
+
+
+def pairs():
+    # Two-point probability space, C=Z, T=Z/q. Keep the second entries
+    # as integers (reducing them modulo q would create fake torsion).
+    tested=0
+    for q in (2,3,5,7):
+        def projection(x,y):
+            assert all(t%q==0 for t in y)
+            return tuple(a%q for a in x),sub(delta(x),y)
+        for u in product(range(q),repeat=2):
+            for d in product((-q,0,q),repeat=4):
+                a,w=projection(u,d)
+                assert a==u and sub(delta(a),w)==d
+                assert all(t%q==0 for t in sub(delta(a),w))
+                assert (not any(q*c for c in w))==(a[0]==a[1] and not any(d))
+                for z in product((-q,0,q),repeat=2):
+                    assert projection(add(u,z),add(d,delta(z)))==(a,w)
+                tested+=1
+    print(tested,"integer-lift pairs with torsion and kernel translations checked")
+
+
+def strips():
+    # On a five-point grid test every subset of the vertical strips for
+    # every sampled kernel vector. In general P_i need not preserve ker(pi).
+    n=5
+    cases=bad=0
+    for v in product((-2,0,2),repeat=n):
+        w=delta(v)
+        size=sum(a!=0 for a in v)
+        assert sum(a!=0 for a in w)<=2*size*n
+        for keep in product((0,1),repeat=n):
+            x=tuple(t*keep[i] for i,t in enumerate(v))
+            y=tuple(t*keep[i//n] for i,t in enumerate(w))
+            assert sum(t!=0 for t in x)<=size
+            assert sum(t!=0 for t in y)<=2*size*n
+            assert all(a%2==0 for a in sub(delta(x),y))
+            bad+=int(delta(x)!=y)
+            cases+=1
+        pieces=[tuple(t if j==i else 0 for j,t in enumerate(v)) for i in range(n)]
+        assert tuple(map(sum,zip(*pieces)))==v
+        assert tuple(map(sum,zip(*(delta(z) for z in pieces))))==w
+    assert bad>0
+    print(cases,"strip masks on kernel elements,",bad,"leave the kernel before reassembly")
+
+
+def fractions():
+    # Solve a*g=b*f by successive nullspaces, and compare exact reduced
+    # fractions. Include common factors, unequal degrees and constants.
+    p=3
+    def trim(f):
+        f=list(f)
+        while f and f[-1]==0:f.pop()
+        return tuple(f)
+    def mul(f,g):
+        r=[0]*(len(f)+len(g)-1)
+        for i,u in enumerate(f):
+            for j,w in enumerate(g):r[i+j]=(r[i+j]+u*w)%p
+        return trim(r)
+    def null_vector(M):
+        n=len(M[0]);piv=[]
+        for j in range(n):
+            r=len(piv)
+            k=next((i for i in range(r,len(M)) if M[i][j]),None)
+            if k is None:continue
+            M[k],M[r]=M[r],M[k]
+            inv=pow(M[r][j],-1,p)
+            M[r]=[(x*inv)%p for x in M[r]]
+            for i,row in enumerate(M):
+                if i!=r and row[j]:
+                    M[i]=[(x-row[j]*y)%p for x,y in zip(row,M[r])]
+            piv.append(j)
+        if len(piv)==n:return None
+        j=next(k for k in range(n) if k not in piv)
+        v=[0]*n;v[j]=1
+        for i,k in enumerate(piv):v[k]=(-M[i][j])%p
+        return v
+    def reduce_pair(f,g):
+        for n in range(1,max(len(f),len(g))+1):
+            def at(poly,i):return poly[i] if 0<=i<len(poly) else 0
+            rows=[[at(g,h-i) for i in range(n)]+[(-at(f,h-i))%p for i in range(n)]
+                  for h in range(n+max(len(f),len(g))-1)]
+            v=null_vector(rows)
+            if v is not None:
+                a,b=trim(v[:n]),trim(v[n:])
+                assert a and b and mul(a,g)==mul(b,f)
+                return a,b
+        raise AssertionError
+    P=[trim(t) for t in product(range(p),repeat=3) if any(t)]
+    factors=[f for f in P if len(f)<=2]
+    seen={}
+    tests=0
+    for f,g in product(P,repeat=2):
+        a,b=reduce_pair(f,g)
+        # Independent brute-force least degree comparison among all pairs.
+        for c,d in product(P,repeat=2):
+            if max(len(c),len(d))<max(len(a),len(b)):
+                assert mul(c,g)!=mul(d,f)
+        for t in factors:
+            assert reduce_pair(mul(f,t),mul(g,t))==(a,b)
+            tests+=1
+        seen[a,b]=True
+    print(tests,"common-factor reductions and",len(P)**2,"degree checks over F_3,",len(seen),"distinct ratios")
+
+
+def reindex():
+    # Formal letters (v_i, e, u_i, tau). The tau coefficient is read mod q.
+    # Verify both signs of the change of names, including its inverse.
+    count=0
+    for q in (2,3,5,7):
+        for n,m,d in product(range(-5,6),range(-5,6),range(q)):
+            w=(n,m,d)
+            transforms=[((m,n,d),lambda a,b,c:(b,a,c)),
+                        ((n,m-n,d),lambda a,b,c:(a,b+a,c)),
+                        ((n,m,(d-n)%q),lambda a,b,c:(a,b,(c+a)%q))]
+            for new,restore in transforms:
+                assert restore(*new)==w
+                count+=1
+    print(count,"inverse renamings keeping the evaluated list fixed")
+
 
 def twists():
     # A nonmultiplicative section produces the cocycle of this example.
@@ -132,11 +246,13 @@ def intersection(p):
     print(len(spaces)**2,"annihilator tests over F_"+str(p))
 
 if __name__=='__main__':
-    rotation_tests()
+    pairs()
+    strips()
+    fractions()
+    reindex()
     twists()
     difference()
     for p in [2,3,5]:intersection(p)
     for p in [2,3,5,7,11,13]:artin_schreier_lift(p)
     for t in [(5,2,1),(17,2,3),(97,2,4),(19,3,1),(109,3,2),(101,5,1),(197,7,1)]:kummer_lift(*t)
-    print("PASS. Finite identities only. No formal or independent verification is asserted.")
-
+    print("PASS. Finite identities only. The separate Lean audit covers the statements listed in lean/verification.txt.")

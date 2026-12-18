@@ -1,4 +1,7 @@
-160 rotated formal product identities and the corresponding endpoint orders checked
+7047 integer-lift pairs with torsion and kernel translations checked
+7776 strip masks on kernel elements, 7260 leave the kernel before reassembly
+5408 common-factor reductions and 676 degree checks over F_3, 242 distinct ratios
+6171 inverse renamings keeping the evaluated list fixed
 15625 cocycle equalities and 400 unit normalizations in a twisted lattice ring checked
 Difference sample in characteristic 2 : 128 vectors, 64 images, kernel size 2
 Difference sample in characteristic 3 : 243 vectors, 81 images, kernel size 3
@@ -20,4 +23,4 @@ Kummer lift over F_19 : degree 3 to 9 verified
 Kummer lift over F_109 : degree 9 to 27 verified
 Kummer lift over F_101 : degree 5 to 25 verified
 Kummer lift over F_197 : degree 7 to 49 verified
-PASS. Finite identities only. No formal or independent verification is asserted.
+PASS. Finite identities only. The separate Lean audit covers the statements listed in lean/verification.txt.

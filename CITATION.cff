@@ -5,7 +5,7 @@ title: "Borel fields with no Borel algebraically closed extension"
 authors:
   - family-names: Nie
     given-names: Zirun
-version: "1.0"
-date-released: "2026-12-12"
+version: "2.0"
+date-released: "2026-12-18"
 url: "https://ghoulrabbit.github.io/borel-field-obstruction/"
 repository-code: "https://github.com/GhoulRabbit/borel-field-obstruction"
