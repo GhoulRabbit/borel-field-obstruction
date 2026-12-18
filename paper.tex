@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -30,13 +26,19 @@
 \newcommand{\GK}{G_K}
 \newcommand{\Cx}{\mathcal C}
 \hypersetup{pdftitle={Borel fields with no Borel algebraically closed extension},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Borel fields with no Borel\\ algebraically closed extension\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-12 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 12 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 In every characteristic there is a perfect standard Borel field $F$ with no Borel embedding into an algebraically closed Borel field. This answers a question of Montalbán and Nies. The obstruction persists for Borel quotient presentations with constants naming $F$. In fact every such extension $K$ has maximal abelian absolute Galois quotient $\widehat{\Z}^{\,2^{\aleph_0}}$. For every prime, continuum many independent cyclic extensions of that degree already come from $F$ and remain independent over $K$. The multiplicative obstruction comes from moving a point singularity in a Sobolev map. A finite-valued defect of a measurable choice of roots can be removed locally. Rotating the singularity then forces the lift of a primitive $q$th root of unity to have order dividing $q$, although it must have order $q^2$. In positive characteristic a difference map on spaces of measurable functions gives the additive obstruction.
 
@@ -466,4 +468,3 @@ Z. Nie, \href{https://github.com/GhoulRabbit/borel-hahn-closures/tree/352776641b
 L. Richter, \href{https://arxiv.org/abs/2505.07216}{All Borel group extensions of finite-dimensional real space are trivial}, arXiv:2505.07216 (2025).
 \end{thebibliography}
 \end{document}
-
